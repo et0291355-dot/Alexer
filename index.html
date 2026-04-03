@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexer — Edward Tomalá | Cineasta Ecuatoriano</title>
+<meta name="description" content="Edward Tomalá (Alexer) — Cineasta, director, fotógrafo, actor y creador digital ecuatoriano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --amber:#F5A800;
+  --orange:#E8610A;
+  --red:#C0392B;
+  --magenta:#C2185B;
+  --black:#080808;
+  --dark:#0f0f0f;
+  --white:#fff;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Outfit',sans-serif;overflow-x:hidden;}
+
+/* CURSOR GLOW */
+.cursor-glow{
+  position:fixed;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(194,24,91,0.13) 0%,transparent 70%);
+  pointer-events:none;transform:translate(-50%,-50%);z-index:9999;
+  transition:left 0.06s,top 0.06s;left:-999px;top:-999px;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 2.5rem;
+  background:rgba(8,8,8,0.88);
+  border-bottom:1px solid rgba(194,24,91,0.18);
+  backdrop-filter:blur(14px);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;font-size:1.9rem;
+  color:var(--amber);letter-spacing:0.15em;text-decoration:none;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--magenta);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--amber);transition:all 0.3s;}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding-top:80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 65% 65% at 80% 50%,rgba(192,57,43,0.2) 0%,transparent 60%),
+    radial-gradient(ellipse 45% 45% at 20% 70%,rgba(194,24,91,0.16) 0%,transparent 55%),
+    var(--black);
+}
+.film-strip{
+  position:absolute;left:0;top:0;bottom:0;width:32px;
+  background:rgba(255,255,255,0.025);
+  border-right:1px solid rgba(245,168,0,0.1);
+  display:flex;flex-direction:column;justify-content:center;gap:10px;padding:10px 7px;
+}
+.film-strip-right{
+  position:absolute;right:0;top:0;bottom:0;width:32px;
+  background:rgba(255,255,255,0.025);
+  border-left:1px solid rgba(245,168,0,0.1);
+  display:flex;flex-direction:column;justify-content:center;gap:10px;padding:10px 7px;
+}
+.film-hole{width:100%;aspect-ratio:1;border:1px solid rgba(245,168,0,0.22);border-radius:2px;}
+.hero-content{
+  position:relative;z-index:2;text-align:center;padding:2rem 4rem;
+}
+.hero-eyebrow{
+  font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--magenta);margin-bottom:1.5rem;
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';display:inline-block;width:40px;height:1px;background:var(--magenta);
+}
+.hero-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,14vw,10rem);
+  line-height:0.85;letter-spacing:0.04em;color:var(--white);
+}
+.hero-name .line2{
+  color:transparent;-webkit-text-stroke:1.5px var(--amber);display:block;
+}
+.hero-subtitle{
+  margin-top:1.5rem;font-size:0.85rem;font-weight:300;
+  color:rgba(255,255,255,0.4);letter-spacing:0.1em;
+}
+.roles-wrap{
+  margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;
+}
+.role-pill{
+  font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;
+  padding:0.35rem 1rem;border:1px solid rgba(194,24,91,0.4);
+  color:rgba(255,255,255,0.55);border-radius:2px;transition:all 0.2s;cursor:default;
+}
+.role-pill:hover{border-color:var(--magenta);color:var(--white);background:rgba(194,24,91,0.1);}
+.hero-cta{
+  margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+}
+.btn-primary{
+  font-family:'Outfit',sans-serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  padding:0.8rem 2rem;background:var(--magenta);color:var(--white);
+  border:none;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-block;
+}
+.btn-primary:hover{background:var(--red);}
+.btn-secondary{
+  font-family:'Outfit',sans-serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  padding:0.8rem 2rem;background:transparent;color:var(--amber);
+  border:1px solid var(--amber);cursor:pointer;text-decoration:none;
+  transition:all 0.2s;display:inline-block;
+}
+.btn-secondary:hover{background:rgba(245,168,0,0.1);}
+
+/* TICKER */
+.ticker{
+  background:var(--magenta);padding:0.65rem 0;overflow:hidden;white-space:nowrap;
+}
+.ticker-inner{display:inline-block;animation:ticker 20s linear infinite;}
+.ticker-text{
+  font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.28em;
+  color:var(--white);padding:0 2rem;opacity:0.92;
+}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* SECTIONS */
+.section{padding:5rem 2.5rem;}
+.section-label{
+  font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--magenta);margin-bottom:0.5rem;
+}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,3.8rem);
+  color:var(--white);letter-spacing:0.06em;
+  border-left:4px solid var(--amber);padding-left:1rem;margin-bottom:2.5rem;
+}
+.section-inner{max-width:1100px;margin:0 auto;}
+
+/* FEATURED */
+.featured{background:var(--dark);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);}
+.featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.featured-thumb{
+  position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer;
+  border:2px solid rgba(245,168,0,0.2);display:block;text-decoration:none;
+}
+.featured-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;filter:saturate(0.9) contrast(1.1);}
+.featured-thumb:hover img{transform:scale(1.04);}
+.featured-overlay{
+  position:absolute;inset:0;background:rgba(8,8,8,0.35);
+  display:flex;align-items:center;justify-content:center;transition:background 0.2s;
+}
+.featured-thumb:hover .featured-overlay{background:rgba(8,8,8,0.18);}
+.play-btn{
+  width:68px;height:68px;border-radius:50%;
+  background:rgba(194,24,91,0.88);border:2px solid var(--white);
+  display:flex;align-items:center;justify-content:center;transition:transform 0.2s;
+}
+.featured-thumb:hover .play-btn{transform:scale(1.1);}
+.play-icon{width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:22px solid var(--white);margin-left:5px;}
+.featured-tag{
+  display:inline-block;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;
+  padding:0.3rem 0.75rem;background:rgba(194,24,91,0.15);
+  border:1px solid rgba(194,24,91,0.4);color:var(--magenta);margin-bottom:1rem;
+}
+.featured-title{
+  font-family:'Bebas Neue',sans-serif;font-size:4rem;
+  color:var(--white);letter-spacing:0.06em;line-height:0.9;margin-bottom:0.75rem;
+}
+.featured-slash{color:var(--amber);}
+.featured-desc{
+  font-size:0.88rem;line-height:1.8;color:rgba(255,255,255,0.48);
+  font-weight:300;margin-bottom:1.75rem;
+}
+
+/* PROJECTS */
+.projects-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+}
+.project-card{
+  position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(255,255,255,0.06);text-decoration:none;display:block;
+  transition:border-color 0.3s;
+}
+.project-card:hover{border-color:rgba(245,168,0,0.45);}
+.project-card img{
+  width:100%;height:100%;object-fit:cover;transition:transform 0.5s,filter 0.3s;
+  filter:saturate(0.8) brightness(0.85);
+}
+.project-card:hover img{transform:scale(1.07);filter:saturate(1.05) brightness(1);}
+.project-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(8,8,8,0.88) 0%,rgba(8,8,8,0.05) 55%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.25rem;
+  transition:background 0.3s;
+}
+.project-card:hover .project-card-overlay{
+  background:linear-gradient(0deg,rgba(8,8,8,0.92) 0%,rgba(194,24,91,0.18) 100%);
+}
+.project-card-type{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--amber);margin-bottom:0.3rem;}
+.project-card-title{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--white);letter-spacing:0.05em;line-height:1;}
+.project-card-play{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border-radius:50%;background:rgba(194,24,91,0.82);
+  display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;
+}
+.project-card:hover .project-card-play{opacity:1;}
+.mini-play{width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:16px solid var(--white);margin-left:3px;}
+
+/* GALLERY STRIP */
+.gallery-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;}
+.strip-img{aspect-ratio:9/16;overflow:hidden;position:relative;cursor:pointer;}
+.strip-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s,filter 0.3s;filter:saturate(0.7) brightness(0.8);}
+.strip-img:hover img{transform:scale(1.1);filter:saturate(1.1) brightness(1.05);}
+.strip-overlay{position:absolute;inset:0;background:rgba(8,8,8,0);transition:background 0.3s;}
+.strip-img:hover .strip-overlay{background:rgba(194,24,91,0.12);}
+
+/* SOCIAL */
+.social-section{background:var(--dark);}
+.social-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.05);
+}
+.social-item{
+  background:var(--dark);padding:2rem 1.75rem;text-decoration:none;
+  display:flex;flex-direction:column;gap:0.75rem;
+  border:1px solid transparent;transition:background 0.25s,border-color 0.25s;
+}
+.social-item:hover{background:rgba(194,24,91,0.08);border-color:rgba(194,24,91,0.28);}
+.social-icon-row{display:flex;align-items:center;gap:0.75rem;}
+.social-icon{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+}
+.icon-yt{background:rgba(255,0,0,0.18);color:#ff4444;border:1px solid rgba(255,68,68,0.3);}
+.icon-ig{background:rgba(194,24,91,0.18);color:var(--magenta);border:1px solid rgba(194,24,91,0.3);}
+.icon-tt{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.2);}
+.social-platform{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);}
+.social-handle{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--white);letter-spacing:0.06em;}
+.social-handle-sub{font-size:0.72rem;color:rgba(255,255,255,0.32);font-weight:300;}
+.social-arrow{margin-top:auto;font-size:1.2rem;color:var(--amber);align-self:flex-end;transition:transform 0.2s;}
+.social-item:hover .social-arrow{transform:translate(5px,-5px);}
+
+/* FOOTER */
+footer{
+  border-top:1px solid rgba(255,255,255,0.07);padding:2rem 2.5rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--amber);letter-spacing:0.15em;}
+.footer-tag{font-size:0.62rem;color:rgba(255,255,255,0.2);letter-spacing:0.1em;}
+.footer-country{font-size:0.62rem;color:var(--magenta);letter-spacing:0.2em;text-transform:uppercase;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1rem 1.25rem;}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(8,8,8,0.97);border-top:1px solid rgba(194,24,91,0.2);}
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.05);}
+  .hamburger{display:flex;}
+  .hero-content{padding:2rem 1.5rem;}
+  .featured-grid{grid-template-columns:1fr;}
+  .gallery-strip{grid-template-columns:repeat(3,1fr);}
+  .social-grid{grid-template-columns:1fr;}
+  .section{padding:3.5rem 1.25rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="nav-logo">ALEXER</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#cortos">Cortometrajes</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#redes">Redes</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="film-strip" aria-hidden="true">
+    <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+    <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+    <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+    <div class="film-hole"></div>
+  </div>
+  <div class="film-strip-right" aria-hidden="true">
+    <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+    <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+    <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+    <div class="film-hole"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Artista emergente · Ecuador</div>
+    <h1 class="hero-name">
+      EDWARD<br>
+      <span class="line2">TOMALÁ</span>
+    </h1>
+    <p class="hero-subtitle">— Alias: ALEXER — Cineasta · Director · Actor · Creador Digital —</p>
+    <div class="roles-wrap">
+      <span class="role-pill">Cineasta</span>
+      <span class="role-pill">Director</span>
+      <span class="role-pill">Fotógrafo</span>
+      <span class="role-pill">Editor</span>
+      <span class="role-pill">Actor</span>
+      <span class="role-pill">Youtuber</span>
+      <span class="role-pill">Tiktoker</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+      <a href="#redes" class="btn-secondary">Seguir en redes</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-text">REFLEJO</span><span class="ticker-text">·</span>
+    <span class="ticker-text">LA OTRA YO</span><span class="ticker-text">·</span>
+    <span class="ticker-text">LA LISTA DE LAS OLVIDADAS</span><span class="ticker-text">·</span>
+    <span class="ticker-text">EDWARD TOMALÁ</span><span class="ticker-text">·</span>
+    <span class="ticker-text">ALEXER</span><span class="ticker-text">·</span>
+    <span class="ticker-text">ECUADOR</span><span class="ticker-text">·</span>
+    <span class="ticker-text">CINEASTA EMERGENTE</span><span class="ticker-text">·</span>
+    <span class="ticker-text">REFLEJO</span><span class="ticker-text">·</span>
+    <span class="ticker-text">LA OTRA YO</span><span class="ticker-text">·</span>
+    <span class="ticker-text">LA LISTA DE LAS OLVIDADAS</span><span class="ticker-text">·</span>
+    <span class="ticker-text">EDWARD TOMALÁ</span><span class="ticker-text">·</span>
+    <span class="ticker-text">ALEXER</span><span class="ticker-text">·</span>
+    <span class="ticker-text">ECUADOR</span><span class="ticker-text">·</span>
+    <span class="ticker-text">CINEASTA EMERGENTE</span><span class="ticker-text">·</span>
+  </div>
+</div>
+
+<!-- VIDEO MUSICAL: REFLEJO -->
+<section class="section featured" id="proyectos">
+  <div class="section-inner">
+    <p class="section-label reveal">Proyecto destacado</p>
+    <h2 class="section-title reveal">Video Musical</h2>
+    <div class="featured-grid reveal">
+      <a href="https://youtu.be/JWJhKmDXZfU?si=rUtZPWiGalxruz9k" target="_blank" rel="noopener" class="featured-thumb">
+        <!-- REEMPLAZA src con la URL de tu imagen del thumbnail de REFLEJO -->
+        <img src="https://img.youtube.com/vi/JWJhKmDXZfU/maxresdefault.jpg" alt="Video Musical REFLEJO" onerror="this.style.background='#1a1010';this.style.display='block'">
+        <div class="featured-overlay">
+          <div class="play-btn"><div class="play-icon"></div></div>
+        </div>
+      </a>
+      <div>
+        <div class="featured-tag">Video Musical · 2024</div>
+        <h3 class="featured-title">REF<span class="featured-slash">/</span>EJO</h3>
+        <p class="featured-desc">Una experiencia visual que fusiona la figuración clásica con una narrativa íntima y poética. Fotografía cálida, encuadres de autor y una estética que mezcla lo vintage con lo contemporáneo ecuatoriano.</p>
+        <a href="https://youtu.be/JWJhKmDXZfU?si=rUtZPWiGalxruz9k" target="_blank" rel="noopener" class="btn-primary">Ver en YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORTOMETRAJES -->
+<section class="section" id="cortos" style="background:var(--black);">
+  <div class="section-inner">
+    <p class="section-label reveal">Filmografía</p>
+    <h2 class="section-title reveal">Cortometrajes</h2>
+    <div class="projects-grid reveal">
+
+      <a href="https://youtu.be/Ps5HXsYxx3g?si=A5HxBmJ6HbRODJrt" target="_blank" rel="noopener" class="project-card">
+        <!-- Thumbnail desde YouTube automáticamente -->
+        <img src="https://img.youtube.com/vi/Ps5HXsYxx3g/maxresdefault.jpg" alt="La Otra Yo">
+        <div class="project-card-overlay">
+          <div class="project-card-type">Cortometraje</div>
+          <div class="project-card-title">La Otra Yo</div>
+        </div>
+        <div class="project-card-play"><div class="mini-play"></div></div>
+      </a>
+
+      <a href="https://youtu.be/BzAyrbmKbPo?si=W_mp8gdC8EnVvVjt" target="_blank" rel="noopener" class="project-card">
+        <img src="https://img.youtube.com/vi/BzAyrbmKbPo/maxresdefault.jpg" alt="La Lista de las Olvidadas">
+        <div class="project-card-overlay">
+          <div class="project-card-type">Cortometraje</div>
+          <div class="project-card-title">La Lista de las Olvidadas</div>
+        </div>
+        <div class="project-card-play"><div class="mini-play"></div></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="section" id="galeria" style="padding-bottom:0;">
+  <div class="section-inner">
+    <p class="section-label reveal">Trabajo visual</p>
+    <h2 class="section-title reveal">Galería</h2>
+  </div>
+</section>
+
+<!-- GALERÍA: agrega aquí las URLs de tus imágenes reales -->
+<div class="gallery-strip reveal">
+  <div class="strip-img"><img src="https://img.youtube.com/vi/JWJhKmDXZfU/1.jpg" alt="Still 1"><div class="strip-overlay"></div></div>
+  <div class="strip-img"><img src="https://img.youtube.com/vi/Ps5HXsYxx3g/1.jpg" alt="Still 2"><div class="strip-overlay"></div></div>
+  <div class="strip-img"><img src="https://img.youtube.com/vi/Ps5HXsYxx3g/2.jpg" alt="Still 3"><div class="strip-overlay"></div></div>
+  <div class="strip-img"><img src="https://img.youtube.com/vi/BzAyrbmKbPo/1.jpg" alt="Still 4"><div class="strip-overlay"></div></div>
+  <div class="strip-img"><img src="https://img.youtube.com/vi/BzAyrbmKbPo/2.jpg" alt="Still 5"><div class="strip-overlay"></div></div>
+  <div class="strip-img"><img src="https://img.youtube.com/vi/JWJhKmDXZfU/2.jpg" alt="Still 6"><div class="strip-overlay"></div></div>
+</div>
+<div class="gallery-strip" style="margin-top:3px;padding-bottom:5rem;">
+  <div class="strip-img"><img src="https://img.youtube.com/vi/JWJhKmDXZfU/3.jpg" alt="Still 7"><div class="strip-overlay"></div></div>
+  <div class="strip-img"><img src="https://img.youtube.com/vi/Ps5HXsYxx3g/3.jpg" alt="Still 8"><div class="strip-overlay"></div></div>
+  <div class="strip-img"><img src="https://img.youtube.com/vi/BzAyrbmKbPo/3.jpg" alt="Still 9"><div class="strip-overlay"></div></div>
+  <div class="strip-img"><img src="https://img.youtube.com/vi/JWJhKmDXZfU/maxresdefault.jpg" alt="Still 10"><div class="strip-overlay"></div></div>
+  <div class="strip-img"><img src="https://img.youtube.com/vi/Ps5HXsYxx3g/maxresdefault.jpg" alt="Still 11"><div class="strip-overlay"></div></div>
+  <div class="strip-img"><img src="https://img.youtube.com/vi/BzAyrbmKbPo/maxresdefault.jpg" alt="Still 12"><div class="strip-overlay"></div></div>
+</div>
+
+<!-- REDES SOCIALES -->
+<section class="section social-section" id="redes">
+  <div class="section-inner">
+    <p class="section-label reveal" style="text-align:center;">Encuéntrame en</p>
+    <h2 class="section-title reveal" style="text-align:center;border-left:none;padding-left:0;border-bottom:1px solid rgba(245,168,0,0.2);padding-bottom:1rem;margin-bottom:2rem;">Redes Sociales</h2>
+    <div class="social-grid reveal">
+
+      <a href="https://youtube.com/@edwardtb_25?si=fNP6eM41DzhStOek" target="_blank" rel="noopener" class="social-item">
+        <div class="social-icon-row">
+          <div class="social-icon icon-yt">YT</div>
+          <div class="social-platform">YouTube</div>
+        </div>
+        <div class="social-handle">@edwardtb_25</div>
+        <div class="social-handle-sub">Cortometrajes · Vlogs · Behind the scenes</div>
+        <div class="social-arrow">↗</div>
+      </a>
+
+      <a href="https://www.instagram.com/tomiedw25?igsh=Y3R1Nm0xeWtoZ3lt" target="_blank" rel="noopener" class="social-item">
+        <div class="social-icon-row">
+          <div class="social-icon icon-ig">IG</div>
+          <div class="social-platform">Instagram</div>
+        </div>
+        <div class="social-handle">@tomiedw25</div>
+        <div class="social-handle-sub">Fotografía · Reels · Stories</div>
+        <div class="social-arrow">↗</div>
+      </a>
+
+      <a href="https://www.tiktok.com/@edwardtomala?_r=1&_t=ZS-95DU2PC9RNh" target="_blank" rel="noopener" class="social-item">
+        <div class="social-icon-row">
+          <div class="social-icon icon-tt">TK</div>
+          <div class="social-platform">TikTok</div>
+        </div>
+        <div class="social-handle">@edwardtomala</div>
+        <div class="social-handle-sub">Contenido visual · Clips · Tendencias</div>
+        <div class="social-arrow">↗</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ALEXER</div>
+  <div class="footer-tag">© 2025 Edward Tomalá · Todos los derechos reservados</div>
+  <div class="footer-country">Ecuador · EC 🎬</div>
+</footer>
+
+<script>
+// CURSOR GLOW
+const glow=document.getElementById('glow');
+document.addEventListener('mousemove',e=>{
+  glow.style.left=e.clientX+'px';
+  glow.style.top=e.clientY+'px';
+});
+
+// MOBILE MENU
+function toggleMenu(){
+  document.getElementById('nav-links').classList.toggle('open');
+}
+document.querySelectorAll('#nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('nav-links').classList.remove('open'));
+});
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
